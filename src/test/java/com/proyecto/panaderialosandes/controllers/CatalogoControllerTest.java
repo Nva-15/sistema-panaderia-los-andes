@@ -93,6 +93,7 @@ class CatalogoControllerTest {
         crear("Torta Selva Negra AR", "Tortas", 3, "activo");
         crear("Torta de fresa AR", "Tortas", 0, "activo");
         crear("Pan Chapla AR", "Panes", 12, "activo");
+        crear("Pan Cachito", "Panes", 12, "activo");
         crear("Pan francés AR", "Panes", 12, "activo");
         crear("Producto oculto AR", "Pasteles", 50, "inactivo");
 
@@ -102,10 +103,12 @@ class CatalogoControllerTest {
         mockMvc.perform(get("/api/catalogo"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.nombre=='Torta Selva Negra AR')].disponibilidad").value("pocas"))
-                .andExpect(jsonPath("$[?(@.nombre=='Torta Selva Negra AR')].modelo").value("/modelos/torta_chocolate.glb"))
+                .andExpect(jsonPath("$[?(@.nombre=='Torta Selva Negra AR')].modelo")
+                        .value("/modelos/Torta_Selva_Negra_2kg.glb"))
                 .andExpect(jsonPath("$[?(@.nombre=='Torta de fresa AR')].disponibilidad").value("agotado"))
                 .andExpect(jsonPath("$[?(@.nombre=='Torta de fresa AR')].modelo").value("/modelos/torta_fresa.glb"))
                 .andExpect(jsonPath("$[?(@.nombre=='Pan Chapla AR')].modelo").value("/modelos/pan_chapla.glb"))
+                .andExpect(jsonPath("$[?(@.nombre=='Pan Cachito')].modelo").value("/modelos/pan_cachito.glb"))
                 .andExpect(jsonPath("$[?(@.nombre=='Pan francés AR')].modelo").value("/modelos/pan_frances.glb"))
                 .andExpect(jsonPath("$[?(@.nombre=='Producto oculto AR')]").isEmpty())
                 // la cantidad exacta en stock no se publica
@@ -114,8 +117,15 @@ class CatalogoControllerTest {
 
     @Test
     void losModelos3dSonPublicos() throws Exception {
-        for (String modelo : new String[] { "torta_chocolate", "torta_fresa", "torta_tres_leches", "pan_frances",
-                "pan_chapla", "pastel" }) {
+        for (String modelo : new String[] {
+                "Empanada_Carne", "Empanada_Pollo", "Leche_Asada", "Mil_Hojas", "Ojuelas", "pan_cachito",
+                "Pan_Caracol", "Pan_Chanchito", "pan_chapla", "Pan_Ciabatta", "Pan_Coliza", "Pan_Croissant",
+                "pan_frances", "Pan_Integral", "Pan_Rosca", "Panuelo", "pastel", "Pionono", "Pye_Manzana",
+                "Pye_Pina", "Queque_Especial", "torta_chocolate", "Torta_Chocolate_2kg",
+                "Torta_Cuadrada_Vainilla_2kg", "torta_fresa", "Torta_Helada_2kg",
+                "Torta_Mousse_Maracuya", "Torta_Pisco_Sour_2kg", "Torta_Selva_Negra_2kg",
+                "torta_tres_leches", "Torta_Tres_Leches_2kg", "Torta_Vainilla_1_2kg",
+                "Torta_Vainilla_1_4kg", "Torta_Vainilla_3_4kg" }) {
             mockMvc.perform(get("/modelos/" + modelo + ".glb")).andExpect(status().isOk());
         }
     }
