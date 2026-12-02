@@ -19,8 +19,6 @@
 
         <div class="tarjeta" style="max-width:720px">
             <div class="tarjeta-cuerpo">
-                <div th:if="${param.exito}" class="alerta-marca exito mb-3"><i class="fas fa-circle-check me-2"></i>Cliente guardado correctamente.</div>
-
                 <form th:action="@{/principal/guardarcliente}" th:object="${cliente}" method="post">
                     <div class="row g-3">
                         <div class="col-md-8">
@@ -53,5 +51,28 @@
             </div>
         </div>
     </main>
+
+    <div th:if="${param.exito}" class="modal fade" id="clienteGuardadoModal" tabindex="-1"
+         aria-labelledby="clienteGuardadoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="clienteGuardadoTitulo">Cliente registrado</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-success mb-0" role="status">
+                        <i class="fas fa-circle-check me-2"></i>Cliente guardado correctamente.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-marca" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script th:if="${param.exito}">
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("clienteGuardadoModal")).show();
+    </script>
 </body>
 </html>
