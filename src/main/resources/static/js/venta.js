@@ -27,6 +27,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const avisoVentaModal = bootstrap.Modal.getOrCreateInstance(
         document.getElementById("avisoVentaModal")
     );
+    const clienteNoEncontradoModalElement = document.getElementById("clienteNoEncontradoModal");
+    const clienteNoEncontradoModal = bootstrap.Modal.getOrCreateInstance(
+        clienteNoEncontradoModalElement
+    );
+    clienteNoEncontradoModalElement.addEventListener("hidden.bs.modal", () => {
+        nombreClienteInput.focus();
+    });
 
     clienteForm.addEventListener("submit", event => event.preventDefault());
     categoriaSelect.addEventListener("change", cargarProductosPorCategoria);
@@ -222,8 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
             celularInput.value = "";
             correoInput.value = "";
             direccionInput.value = "";
-            nombreClienteInput.focus();
-            alert("Cliente no encontrado. Complete sus datos para registrarlo con la venta.");
+            clienteNoEncontradoModal.show();
             return;
         }
 
